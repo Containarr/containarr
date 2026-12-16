@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react"
-import { useNavigate } from "react-router-dom"
 
 import { AuthLogo } from "@/components/auth-logo"
 import { Button } from "@/components/ui/button"
@@ -14,7 +13,6 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const { login } = useAuth()
-  const navigate = useNavigate()
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -23,7 +21,6 @@ export function LoginPage() {
 
     try {
       await login({ username, password })
-      navigate("/apps", { replace: true })
     } catch (requestError) {
       setError(
         requestError instanceof Error ? requestError.message : "Sign in failed."

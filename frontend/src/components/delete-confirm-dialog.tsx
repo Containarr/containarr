@@ -7,6 +7,7 @@ export function DeleteConfirmDialog({
   deleting,
   description,
   error,
+  hideCloseButton,
   onCancel,
   onConfirm,
   open,
@@ -15,6 +16,7 @@ export function DeleteConfirmDialog({
   deleting: boolean
   description: string
   error: string | null
+  hideCloseButton?: boolean
   onCancel: () => void
   onConfirm: () => void
   open: boolean
@@ -27,6 +29,7 @@ export function DeleteConfirmDialog({
       deleting={deleting}
       description={description}
       error={error}
+      hideCloseButton={hideCloseButton}
       onCancel={onCancel}
       onConfirm={onConfirm}
       title={title}
@@ -38,6 +41,7 @@ function DeleteConfirmDialogContent({
   deleting,
   description,
   error,
+  hideCloseButton,
   onCancel,
   onConfirm,
   title,
@@ -80,15 +84,17 @@ function DeleteConfirmDialogContent({
               {description}
             </p>
           </div>
-          <button
-            type="button"
-            className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
-            onClick={onCancel}
-            disabled={deleting}
-            aria-label="Close dialog"
-          >
-            <X className="size-4" />
-          </button>
+          {!hideCloseButton && (
+            <button
+              type="button"
+              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
+              onClick={onCancel}
+              disabled={deleting}
+              aria-label="Close dialog"
+            >
+              <X className="size-4" />
+            </button>
+          )}
         </div>
 
         {error && (

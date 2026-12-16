@@ -1,3 +1,24 @@
+# v0.64.0
+
+* Added a white Restart button on app details and a Restart action in both app menus. Restart recreates the container with the saved settings.
+* Fixed a name conflict that could remove another Docker container when recreating or deleting an app.
+* Added MCP permissions for containers, storage, events, and traffic, including container import, logs, resource usage, and Docker cleanup.
+* Added MCP tools to inspect, edit, recreate, and delete apps, inspect proxies, retry certificates, delete firewall policies, and check domains and backup settings.
+* Added an MCP server at `/mcp` with automatic OAuth client registration and Containarr sign-in to monitor containers, manage apps and proxies, and run backups.
+* Added Settings → MCP to copy the server URL, view client IDs and secrets, and revoke clients.
+* Added local MCP access through localhost and 127.0.0.1 for clients on the same computer.
+* Changed MCP authorization to use the standard login screen when needed, then show the client's requested permissions on a separate page.
+* Changed MCP authorization to show Manage, View, or None for each requested area. Manage is selected by default when requested.
+* Added MCP permissions for viewing and editing firewall policies and checking for Containarr updates.
+* Added MCP tools to search the app store, fetch editable templates, and create apps from templates or custom Docker settings with a separate permission.
+* Changed the MCP settings icon to sparkles.
+* Removed the close icon from the OAuth client deletion dialog.
+* Removed manual MCP client registration from Settings. Clients register automatically through OAuth.
+* Fixed a startup loop in Codex after an MCP client was deleted. Codex can now prompt for sign-in again.
+* Added sidebar icons and a Settings gear to the MCP permission dialog.
+* Added Containarr update installation to MCP when you grant Settings management and the client requests installation access.
+* Added MCP tools to create, edit, and delete reverse proxies. The proxy list now shows upstream hosts and ports.
+
 # v0.63.0
 
 * Changed the Admin URL field to appear disabled.

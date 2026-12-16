@@ -13,6 +13,8 @@ import { BackupsPage } from "@/pages/backups"
 import { ContainerDetailsPage } from "@/pages/container-details"
 import { ContainersPage } from "@/pages/containers"
 import { LoginPage } from "@/pages/login"
+import { McpPage } from "@/pages/mcp"
+import { McpConsentPage } from "@/pages/mcp-consent"
 import { ImagesPage } from "@/pages/images"
 import { NetworksPage } from "@/pages/networks"
 import { OnboardingPage } from "@/pages/onboarding"
@@ -74,6 +76,12 @@ function AppRoutes() {
     )
   }
 
+  if (/^\/oauth\/authorize\/?$/i.test(window.location.pathname)) {
+    return state.data.authenticated && state.data.user
+      ? <McpConsentPage username={state.data.user.username} />
+      : <LoginPage />
+  }
+
   if (!state.data.authenticated) {
     return (
       <Routes>
@@ -101,6 +109,8 @@ function AppRoutes() {
         <Route path="/firewall" element={<FirewallPage />} />
         <Route path="/traffic" element={<TrafficPage />} />
         <Route path="/admin" element={<AdminPage />} />
+        <Route path="/mcp" element={<McpPage />} />
+        <Route path="/settings/mcp" element={<Navigate to="/mcp" replace />} />
         <Route path="/domain" element={<DomainSettingsPage />} />
         <Route path="/backups" element={<BackupsPage />} />
         <Route path="/updates" element={<UpdatesPage />} />

@@ -48,8 +48,9 @@ export function AppDetailsPage() {
   const iconInput = useRef<HTMLInputElement>(null)
   const [editing, setEditing] = useState(false)
   const [recreatePrompt, setRecreatePrompt] = useState<AppResource | null>(null)
+  const [restarting, setRestarting] = useState(false)
   const [togglingDisabled, setTogglingDisabled] = useState(false)
-  const [disabledError, setDisabledError] = useState<string | null>(null)
+  const [actionError, setActionError] = useState<string | null>(null)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -225,9 +226,22 @@ export function AppDetailsPage() {
     }
   }
 
+  async function restart() {
+    setRestarting(true)
+    setActionError(null)
+    try {
+      await apiRequest(`/api/v1/app/${resource.id}/recreate`, { method: "POST" })
+      app.reload()
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : "Restart failed.")
+    } finally {
+      setRestarting(false)
+    }
+  }
+
   async function toggleDisabled() {
     setTogglingDisabled(true)
-    setDisabledError(null)
+    setActionError(null)
     try {
       await apiRequest(`/api/v1/app/${resource.id}/disabled`, {
         method: "PUT",
@@ -235,7 +249,7 @@ export function AppDetailsPage() {
       })
       app.reload()
     } catch (error) {
-      setDisabledError(error instanceof Error ? error.message : "Action failed.")
+      setActionError(error instanceof Error ? error.message : "Action failed.")
     } finally {
       setTogglingDisabled(false)
     }
@@ -339,8 +353,22 @@ export function AppDetailsPage() {
           <div className="flex flex-wrap gap-2">
             <Button
               type="button"
+              className="border bg-white text-black hover:bg-white/90"
+              title="Recreate the container with the saved app settings"
+              disabled={resource.disabled || restarting || togglingDisabled || deleting}
+              onClick={() => void restart()}
+            >
+              {restarting ? (
+                <LoaderCircle className="mr-2 size-4 animate-spin" />
+              ) : (
+                <RefreshCw className="mr-2 size-4" />
+              )}
+              Restart
+            </Button>
+            <Button
+              type="button"
               variant="outline"
-              disabled={togglingDisabled}
+              disabled={togglingDisabled || restarting}
               onClick={() => void toggleDisabled()}
             >
               {togglingDisabled ? (
@@ -355,6 +383,7 @@ export function AppDetailsPage() {
             <Button
               type="button"
               variant="outline"
+              disabled={restarting}
               onClick={() => setEditing(true)}
             >
               <Pencil className="mr-2 size-4" />
@@ -363,7 +392,7 @@ export function AppDetailsPage() {
             <Button
               type="button"
               variant="destructive"
-              disabled={deleting}
+              disabled={deleting || restarting}
               onClick={() => {
                 setDeleteError(null)
                 setConfirmingDelete(true)
@@ -377,7 +406,7 @@ export function AppDetailsPage() {
               Delete
             </Button>
           </div>
-          {disabledError && <p className="text-xs text-red-600">{disabledError}</p>}
+          {actionError && <p className="text-xs text-red-600">{actionError}</p>}
         </div>
       </div>
 

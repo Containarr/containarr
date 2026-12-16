@@ -15,6 +15,7 @@ import {
   Menu,
   Network,
   ShieldCheck,
+  Sparkles,
   UserRound,
   Waypoints,
   X,
@@ -48,6 +49,7 @@ const dockerNavigation = [
 const settingsNavigation = [
   { label: "Domain", to: "/domain", icon: Globe2 },
   { label: "Admin", to: "/admin", icon: ShieldCheck },
+  { label: "MCP", to: "/mcp", icon: Sparkles },
   { label: "Backups", to: "/backups", icon: DatabaseBackup },
   { label: "Events", to: "/events", icon: Bell },
   { label: "Updates", to: "/updates", icon: Download },

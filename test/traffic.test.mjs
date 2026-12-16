@@ -154,3 +154,12 @@ test('logs survive reopening the database', async () => {
   assert.equal(result.total, 1);
   assert.equal(result.requests[0].path, '/library');
 });
+
+test('summarizes all retained requests by host across pages', async () => {
+  for (let i = 0; i < 51; i++) traffic.record(JSON.stringify({ ...sample, DownstreamStatus: i ? 200 : 404 }));
+  traffic.record(JSON.stringify({ ...sample, RequestHost: 'other.example', DownstreamStatus: 500 }));
+  assert.deepEqual(await traffic.summary(), { hosts: [
+    { host: sample.RequestHost, requests: 51, bytes: 51 * 2048, clientErrors: 1, serverErrors: 0, averageDurationMs: 12.35 },
+    { host: 'other.example', requests: 1, bytes: 2048, clientErrors: 0, serverErrors: 1, averageDurationMs: 12.35 },
+  ] });
+});
