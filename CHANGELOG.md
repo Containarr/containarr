@@ -1,6 +1,7 @@
 # v0.64.0
 
 * Added an MCP server.
+* Added a Restart button to apps.
 
 # v0.63.0
 
